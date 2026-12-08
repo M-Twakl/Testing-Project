@@ -1,8 +1,9 @@
-@Register
+@Regression @Register
 Feature: Users could register with new accounts
   Background: User goes to register page
     Given User go to register page
 
+  @Smoke
   Scenario: user could register with valid data successfully
     When User select the type of gender
     And User enter the first and last name

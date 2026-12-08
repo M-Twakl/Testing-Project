@@ -43,32 +43,32 @@ public class RegisterSD {
     @And("User enter the first and last name")
     public void enterFirstAndLastName() throws InterruptedException {
         registerPage.enterNames("Mohamed", "Twakl");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("User enter the email")
     public void enterEmail() throws InterruptedException {
         String uniqueEmail = "user" + System.currentTimeMillis() + "@example.com";
         registerPage.emailEle().sendKeys(uniqueEmail);
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("User enter and confirm the password")
     public void enterValidPasswords() throws InterruptedException {
         registerPage.enterPasswords("123456", "123456");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("User enter mismatched password and confirm password")
     public void enterMismatchedPasswords() throws InterruptedException {
         registerPage.enterPasswords("123456", "654321");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("User click on register button")
     public void clickRegisterButton() throws InterruptedException {
         registerPage.registerBtn().click();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @Then("success message is displayed")

@@ -1,14 +1,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Suite1" verbose="1">
-
-    <test name="Regression1">
+<suite name="SmokeSuite" verbose="1">
+    <test name="SmokeTest">
         <classes>
-            <class name="browser">
-                <methods>
-                    <include name="ValidData"/>
-                </methods>
-            </class>
+            <class name="Runners.SmokeTestRunner"/>
         </classes>
     </test>
 </suite>

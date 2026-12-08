@@ -1,9 +1,10 @@
-@Login
+@Regression @Login
 Feature: user should be able to login to the system
   Background: user go to login page
     Given user navigate to login page
 
     #Valid Data Login Scenario
+  @Smoke
   Scenario: user login with valid email and password
     When user enter "leqaahani@example.com" and "123456"
     And User click on login button

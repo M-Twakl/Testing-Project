@@ -38,19 +38,19 @@ public class AddToShoppingCartSD {
     @When("user click on the add to cart button")
     public void clickHomeAddToCartButton() throws InterruptedException {
         addToCartPage.homeAddToCartBtn().click();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("choose the specified features of the product")
     public void chooseProductFeatures() throws InterruptedException {
         addToCartPage.selectProductFeatures();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("confirm adding to shopping cart")
     public void confirmAddToCart() throws InterruptedException {
         addToCartPage.confirmAddToCartBtn().click();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @Then("The product added successfully to shopping cart")

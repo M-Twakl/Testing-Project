@@ -38,19 +38,19 @@ public class LoginSD {
     @When("user enter \"leqaahani@example.com\" and \"123456\"")
     public void enterValidData() throws InterruptedException {
         loginPage.LoginSteps("leqaahani@example.com", "123456");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @When("user enter \"user@examples.com\" and \"123456\"")
     public void enterInvalidData() throws InterruptedException {
         loginPage.LoginSteps("user@examples.com", "123456");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @And("User click on login button")
     public void clickLoginButton() throws InterruptedException {
         loginPage.loginBtn().click();
-        Thread.sleep(1000);
+        Thread.sleep(2000);
     }
 
     @Then("User could login successfully and navigate to home page")

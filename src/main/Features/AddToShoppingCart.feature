@@ -1,8 +1,9 @@
-@AddToCart
+@Regression @AddToCart
 Feature: user could add different products to Shopping cart
   Background:
     Given user open the home page
 
+  @Smoke
   Scenario: user add product to shopping cart
     When user click on the add to cart button
     And choose the specified features of the product
