@@ -17,7 +17,7 @@ public class LoginSD {
     SoftAssert soft;
     LoginPage loginPage;
 
-    @Before
+    @Before("@Login")
     public void browser() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
@@ -27,7 +27,6 @@ public class LoginSD {
 
     @Given("user navigate to login page")
     public void openBrowser() throws InterruptedException {
-
         driver.manage().window().maximize();
         driver.navigate().to("https://demo.nopcommerce.com/login");
         Thread.sleep(3000);
@@ -39,19 +38,19 @@ public class LoginSD {
     @When("user enter \"leqaahani@example.com\" and \"123456\"")
     public void enterValidData() throws InterruptedException {
         loginPage.LoginSteps("leqaahani@example.com", "123456");
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @When("user enter \"user@examples.com\" and \"123456\"")
     public void enterInvalidData() throws InterruptedException {
         loginPage.LoginSteps("user@examples.com", "123456");
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @And("User click on login button")
     public void clickLoginButton() throws InterruptedException {
         loginPage.loginBtn().click();
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @Then("User could login successfully and navigate to home page")
@@ -77,7 +76,7 @@ public class LoginSD {
         soft.assertAll();
     }
 
-    @After
+    @After("@Login")
     public void closeBrowser() throws InterruptedException {
         Thread.sleep(3000);
         driver.quit();

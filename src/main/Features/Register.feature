@@ -1,4 +1,4 @@
-@Regression
+@Register
 Feature: Users could register with new accounts
   Background: User goes to register page
     Given User go to register page

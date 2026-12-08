@@ -17,7 +17,7 @@ public class RegisterSD {
     SoftAssert soft;
     RegisterPage registerPage;
 
-    @Before
+    @Before("@Register")
     public void browser() {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--remote-allow-origins=*");
@@ -43,32 +43,32 @@ public class RegisterSD {
     @And("User enter the first and last name")
     public void enterFirstAndLastName() throws InterruptedException {
         registerPage.enterNames("Mohamed", "Twakl");
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @And("User enter the email")
     public void enterEmail() throws InterruptedException {
         String uniqueEmail = "user" + System.currentTimeMillis() + "@example.com";
         registerPage.emailEle().sendKeys(uniqueEmail);
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @And("User enter and confirm the password")
     public void enterValidPasswords() throws InterruptedException {
         registerPage.enterPasswords("123456", "123456");
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @And("User enter mismatched password and confirm password")
     public void enterMismatchedPasswords() throws InterruptedException {
         registerPage.enterPasswords("123456", "654321");
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @And("User click on register button")
     public void clickRegisterButton() throws InterruptedException {
         registerPage.registerBtn().click();
-        Thread.sleep(2000);
+        Thread.sleep(1000);
     }
 
     @Then("success message is displayed")
@@ -93,7 +93,7 @@ public class RegisterSD {
         soft.assertAll();
     }
 
-    @After
+    @After("@Register")
     public void closeBrowser() throws InterruptedException {
         Thread.sleep(3000);
         driver.quit();
